@@ -42,7 +42,7 @@ jobs:
           - stable
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@master
@@ -98,7 +98,7 @@ jobs:
         run: cargo build --frozen
 
       - name: Upload debug artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: librespot-${{ matrix.os }}-${{ matrix.toolchain }}
           path: >

@@ -50,7 +50,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Build binary with default features
         if: matrix.platform.target != 'riscv64gc-unknown-linux-gnu'
@@ -71,7 +71,7 @@ jobs:
           args: --locked --verbose --no-default-features --features rustls-tls-webpki-roots
 
       - name: Upload debug artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: librespot-${{ matrix.platform.runs-on }}-${{ matrix.platform.arch }}-${{ matrix.toolchain }} # yamllint disable-line rule:line-length
           path: target/${{ matrix.platform.target }}/debug/librespot
